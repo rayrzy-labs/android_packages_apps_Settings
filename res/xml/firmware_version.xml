@@ -28,6 +28,20 @@
         android:key="crdroid_logo"
         android:selectable="false" />
 
+    <Preference
+        android:key="total_ram"
+        android:title="@string/firmware_total_ram"
+        android:summary="@string/summary_placeholder"
+        android:selectable="false"
+        settings:controller="com.android.settings.deviceinfo.firmwareversion.TotalRamPreferenceController"/>
+
+    <Preference
+        android:key="total_storage"
+        android:title="@string/firmware_total_storage"
+        android:summary="@string/summary_placeholder"
+        android:selectable="false"
+        settings:controller="com.android.settings.deviceinfo.firmwareversion.TotalStoragePreferenceController"/>
+
     <!-- Android version -->
     <Preference
         android:key="os_firmware_version"

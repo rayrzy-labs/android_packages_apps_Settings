@@ -11472,4 +11472,6 @@
     <string name="bluetooth_connect_access_dialog_negative">Don\u2019t connect</string>
     <!-- Strings for Dialog connect button -->
     <string name="bluetooth_connect_access_dialog_positive">Connect</string>
+    <string name="firmware_total_ram">Total RAM</string>
+    <string name="firmware_total_storage">Total storage</string>
 </resources>
