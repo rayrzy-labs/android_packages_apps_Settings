@@ -4689,4 +4689,8 @@
     <string name="bluetooth_connect_access_dialog_positive" msgid="3630561675207269710">"Hubungkan"</string>
     <string name="firmware_total_ram">Total RAM</string>
     <string name="firmware_total_storage">Total penyimpanan</string>
+    <string name="about_security_patch">Patch keamanan</string>
+    <string name="about_build_date">Tanggal build</string>
+    <string name="about_ram">RAM</string>
+    <string name="about_storage">Penyimpanan</string>
 </resources>

@@ -16,19 +16,21 @@
 
 package com.android.settings.deviceinfo.aboutphone;
 
+import com.android.settings.deviceinfo.firmwareversion.TotalStoragePreferenceController;
+import com.android.settings.deviceinfo.firmwareversion.TotalRamPreferenceController;
+import com.android.settingslib.DeviceInfoUtils;
+import android.widget.TextView;
+import android.os.SystemProperties;
+import android.os.Build;
 import com.android.settings.widget.CardGroupDecoration;
-import android.app.Activity;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.UserInfo;
 import android.os.Bundle;
-import android.os.UserManager;
 import android.provider.SearchIndexableResource;
 import android.view.View;
 
 import com.android.settings.R;
-import com.android.settings.Utils;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.deviceinfo.BluetoothAddressPreferenceController;
 import com.android.settings.deviceinfo.BuildNumberPreferenceController;
@@ -39,7 +41,6 @@ import com.android.settings.deviceinfo.UptimePreferenceController;
 import com.android.settings.deviceinfo.WifiMacAddressPreferenceController;
 import com.android.settings.deviceinfo.simstatus.SimStatusPreferenceController;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settings.widget.EntityHeaderController;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.core.lifecycle.Lifecycle;
 import com.android.settingslib.search.SearchIndexable;
@@ -54,7 +55,6 @@ public class MyDeviceInfoFragment extends DashboardFragment
         implements DeviceNamePreferenceController.DeviceNamePreferenceHost {
 
     private static final String LOG_TAG = "MyDeviceInfoFragment";
-    private static final String KEY_MY_DEVICE_INFO_HEADER = "my_device_info_header";
 
     private BuildNumberPreferenceController mBuildNumberPreferenceController;
 
@@ -64,12 +64,12 @@ public class MyDeviceInfoFragment extends DashboardFragment
         setDivider(null);
         CardGroupDecoration.removeIconSpace(getPreferenceScreen());
         getListView().addItemDecoration(new CardGroupDecoration(getContext(), preference -> {
+            final String key = preference.getKey();
+            if (key.startsWith("about_")) return CardGroupDecoration.NO_CARD;
             final int order = preference.getOrder();
-            if (order < 1) return CardGroupDecoration.NO_CARD; // avatar header
-            if (order < 18) return 0; // identity
-            if (order < 44) return 1; // SIM, hardware, software
-            if (order < 52) return 2; // addresses and uptime
-            return 3;                 // build
+            if (order < 4) return 0;  // name, model, build number
+            if (order < 44) return 1; // emergency, SIM, software
+            return 2;                 // addresses and uptime
         }));
     }
 
@@ -94,7 +94,7 @@ public class MyDeviceInfoFragment extends DashboardFragment
     @Override
     public void onStart() {
         super.onStart();
-        initHeader();
+        bindAboutCards();
     }
 
     @Override
@@ -132,38 +132,27 @@ public class MyDeviceInfoFragment extends DashboardFragment
         super.onActivityResult(requestCode, resultCode, data);
     }
 
-    private void initHeader() {
-        // TODO: Migrate into its own controller.
-        final LayoutPreference headerPreference =
-                getPreferenceScreen().findPreference(KEY_MY_DEVICE_INFO_HEADER);
-        final boolean shouldDisplayHeader = getContext().getResources().getBoolean(
-                R.bool.config_show_device_header_in_device_info);
-        headerPreference.setVisible(shouldDisplayHeader);
-        if (!shouldDisplayHeader) {
-            return;
-        }
-        final View headerView = headerPreference.findViewById(R.id.entity_header);
-        final Activity context = getActivity();
-        final Bundle bundle = getArguments();
-        final EntityHeaderController controller = EntityHeaderController
-                .newInstance(context, this, headerView)
-                .setRecyclerView(getListView(), getSettingsLifecycle())
-                .setButtonActions(EntityHeaderController.ActionType.ACTION_NONE,
-                        EntityHeaderController.ActionType.ACTION_NONE);
+    private void bindAboutCards() {
+        final Context context = getContext();
+        final LayoutPreference header = getPreferenceScreen().findPreference("about_header");
+        final LayoutPreference details = getPreferenceScreen().findPreference("about_details");
+        setText(header, R.id.about_rom_version,
+                "crDroid " + SystemProperties.get("ro.modversion"));
+        setText(header, R.id.about_android, Build.VERSION.RELEASE);
+        setText(details, R.id.about_patch, DeviceInfoUtils.getSecurityPatch());
 
-        // TODO: There may be an avatar setting action we can use here.
-        final int iconId = bundle.getInt("icon_id", 0);
-        if (iconId == 0) {
-            final UserManager userManager = (UserManager) getActivity().getSystemService(
-                    Context.USER_SERVICE);
-            final UserInfo info = Utils.getExistingUser(userManager,
-                    android.os.Process.myUserHandle());
-            controller.setLabel(info.name);
-            controller.setIcon(
-                    com.android.settingslib.Utils.getUserIcon(getActivity(), userManager, info));
-        }
+        setText(details, R.id.about_build_date, SystemProperties.get("ro.build.date"));
+        setText(details, R.id.about_kernel, DeviceInfoUtils.getFormattedKernelVersion(context));
+        setText(details, R.id.about_baseband, SystemProperties.get("gsm.version.baseband",
+                context.getString(R.string.device_info_default)));
+        setText(header, R.id.about_ram,
+                new TotalRamPreferenceController(context, "ram").getSummary());
+        setText(header, R.id.about_storage,
+                new TotalStoragePreferenceController(context, "storage").getSummary());
+    }
 
-        controller.done(context, true /* rebindActions */);
+    private static void setText(LayoutPreference preference, int id, CharSequence text) {
+        ((TextView) preference.findViewById(id)).setText(text);
     }
 
     @Override

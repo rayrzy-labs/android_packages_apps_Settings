@@ -22,16 +22,22 @@
     android:title="@string/about_settings">
 
     <com.android.settingslib.widget.LayoutPreference
-        android:key="my_device_info_header"
+        android:key="about_header"
+        android:layout="@layout/about_header"
         android:order="0"
-        android:layout="@layout/settings_entity_header"
-        android:selectable="false"
-        settings:isPreferenceVisible="false"/>
+        android:selectable="false"/>
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="about_details"
+        android:layout="@layout/about_details"
+        android:order="4"
+        android:selectable="false"/>
 
     <!-- Device name -->
     <com.android.settings.widget.ValidatedEditTextPreference
         android:key="device_name"
         android:order="1"
+        android:icon="@drawable/ic_about_phone"
         android:title="@string/my_device_info_device_name_preference_title"
         android:summary="@string/summary_placeholder"
         settings:controller="com.android.settings.deviceinfo.DeviceNamePreferenceController"
@@ -64,7 +70,8 @@
     <!-- Model & hardware -->
     <Preference
         android:key="device_model"
-        android:order="31"
+        android:order="2"
+        android:icon="@drawable/ic_about_phone"
         android:title="@string/hardware_info"
         settings:keywords="@string/keywords_model_and_hardware"
         android:summary="@string/summary_placeholder"
@@ -126,7 +133,8 @@
     <!-- Build number -->
     <Preference
         android:key="build_number"
-        android:order="53"
+        android:order="3"
+        android:icon="@drawable/ic_about_build"
         android:title="@string/build_number"
         android:summary="@string/summary_placeholder"
         settings:allowDividerAbove="true"

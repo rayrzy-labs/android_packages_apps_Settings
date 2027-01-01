@@ -11474,4 +11474,8 @@
     <string name="bluetooth_connect_access_dialog_positive">Connect</string>
     <string name="firmware_total_ram">Total RAM</string>
     <string name="firmware_total_storage">Total storage</string>
+    <string name="about_security_patch">Security patch</string>
+    <string name="about_build_date">Build date</string>
+    <string name="about_ram">RAM</string>
+    <string name="about_storage">Storage</string>
 </resources>
