@@ -142,10 +142,11 @@
     <!-- End of QR code scanner colors -->
 
     <!-- Search bar background color -->
-    <color name="search_bar_background">@*android:color/primary_device_default_settings_light</color>
 
     <!-- Dialog background color -->
     <color name="dialog_background">@*android:color/background_device_default_light</color>
 
     <color name="face_intro_outline">#ffdadce0</color>
+    <color name="homepage_card_background">#F1F3F4</color>
+    <color name="search_bar_background">@color/homepage_card_background</color>
 </resources>
