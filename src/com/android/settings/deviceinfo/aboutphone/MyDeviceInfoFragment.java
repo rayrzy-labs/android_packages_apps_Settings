@@ -16,6 +16,7 @@
 
 package com.android.settings.deviceinfo.aboutphone;
 
+import com.android.settings.widget.CardGroupDecoration;
 import android.app.Activity;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
@@ -56,6 +57,21 @@ public class MyDeviceInfoFragment extends DashboardFragment
     private static final String KEY_MY_DEVICE_INFO_HEADER = "my_device_info_header";
 
     private BuildNumberPreferenceController mBuildNumberPreferenceController;
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        setDivider(null);
+        CardGroupDecoration.removeIconSpace(getPreferenceScreen());
+        getListView().addItemDecoration(new CardGroupDecoration(getContext(), preference -> {
+            final int order = preference.getOrder();
+            if (order < 1) return CardGroupDecoration.NO_CARD; // avatar header
+            if (order < 18) return 0; // identity
+            if (order < 44) return 1; // SIM, hardware, software
+            if (order < 52) return 2; // addresses and uptime
+            return 3;                 // build
+        }));
+    }
 
     @Override
     public int getMetricsCategory() {

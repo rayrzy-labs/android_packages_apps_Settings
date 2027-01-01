@@ -16,6 +16,9 @@
 
 package com.android.settings.deviceinfo.hardwareinfo;
 
+import com.android.settings.widget.CardGroupDecoration;
+import android.view.View;
+import android.os.Bundle;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.provider.SearchIndexableResource;
@@ -34,6 +37,14 @@ import java.util.List;
 public class HardwareInfoFragment extends DashboardFragment {
 
     public static final String TAG = "HardwareInfo";
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        setDivider(null);
+        CardGroupDecoration.removeIconSpace(getPreferenceScreen());
+        getListView().addItemDecoration(new CardGroupDecoration(getContext(), preference -> 0));
+    }
 
     @Override
     public int getMetricsCategory() {

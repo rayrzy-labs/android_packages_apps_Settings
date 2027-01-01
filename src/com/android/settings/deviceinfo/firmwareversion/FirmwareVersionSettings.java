@@ -16,6 +16,9 @@
 
 package com.android.settings.deviceinfo.firmwareversion;
 
+import com.android.settings.widget.CardGroupDecoration;
+import android.view.View;
+import android.os.Bundle;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.provider.SearchIndexableResource;
@@ -40,6 +43,15 @@ public class FirmwareVersionSettings extends DashboardFragment {
     @Override
     protected String getLogTag() {
         return "FirmwareVersionSettings";
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        setDivider(null);
+        CardGroupDecoration.removeIconSpace(getPreferenceScreen());
+        getListView().addItemDecoration(new CardGroupDecoration(getContext(), preference -> "crdroid_logo".equals(preference.getKey())
+                ? CardGroupDecoration.NO_CARD : 0));
     }
 
     @Override
