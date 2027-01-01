@@ -3351,7 +3351,7 @@
         <!-- Begin crDroid Settings -->
         <activity android:name="Settings$crDroidSettingsLayoutActivity"
                 android:label="@string/crdroid_settings_title"
-                android:icon="@drawable/ic_homepage_crdroid"
+                android:icon="@drawable/ic_homepage_crdroid_eye"
                 android:taskAffinity="com.android.settings"
                 android:parentActivityName="Settings">
             <intent-filter android:priority="1">
