@@ -67,9 +67,9 @@ public class MyDeviceInfoFragment extends DashboardFragment
             final String key = preference.getKey();
             if (key.startsWith("about_")) return CardGroupDecoration.NO_CARD;
             final int order = preference.getOrder();
-            if (order < 4) return 0;  // name, model, build number
-            if (order < 44) return 1; // emergency, SIM, software
-            return 2;                 // addresses and uptime
+            if (order < 4) return 0;  // name, platform, build number
+            if (order < 14) return 1; // uptime, under the build details
+            return 2;                 // emergency, SIM, hardware, addresses
         }));
     }
 
