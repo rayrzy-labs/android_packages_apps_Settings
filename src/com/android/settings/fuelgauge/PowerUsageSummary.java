@@ -16,6 +16,7 @@
 
 package com.android.settings.fuelgauge;
 
+import com.android.settings.widget.CardGroupDecoration;
 import static com.android.settings.fuelgauge.BatteryBroadcastReceiver.BatteryUpdateType;
 
 import android.animation.Animator;
@@ -290,6 +291,25 @@ public class PowerUsageSummary extends PowerUsageBase implements OnLongClickList
     public void onPause() {
         getContentResolver().unregisterContentObserver(mSettingsObserver);
         super.onPause();
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        setDivider(null);
+        CardGroupDecoration.removeIconSpace(getPreferenceScreen());
+        getListView().addItemDecoration(new CardGroupDecoration(getContext(), preference -> {
+            final String key = preference.getKey();
+            if (preference instanceof com.android.settingslib.widget.FooterPreference
+                    || "battery_header".equals(key) || "battery_tip".equals(key)) {
+                return CardGroupDecoration.NO_CARD;
+            }
+            if ("last_full_charge".equals(key) || "screen_usage".equals(key)
+                    || "battery_temperature".equals(key)) {
+                return 1; // statistics
+            }
+            return 0;     // settings
+        }));
     }
 
     @Override

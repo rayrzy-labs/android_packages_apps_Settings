@@ -16,6 +16,8 @@
 
 package com.android.settings.fuelgauge;
 
+import com.android.settings.widget.CardGroupDecoration;
+import android.view.View;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.os.Bundle;
@@ -44,6 +46,15 @@ public class SmartBatterySettings extends DashboardFragment {
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         mFooterPreferenceMixin.createFooterPreference().setTitle(R.string.smart_battery_footer_custom);
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        setDivider(null);
+        CardGroupDecoration.removeIconSpace(getPreferenceScreen());
+        getListView().addItemDecoration(new CardGroupDecoration(getContext(), preference -> preference instanceof com.android.settingslib.widget.FooterPreference
+                ? CardGroupDecoration.NO_CARD : 0));
     }
 
     @Override
