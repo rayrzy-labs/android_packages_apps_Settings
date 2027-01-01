@@ -149,4 +149,6 @@
     <color name="face_intro_outline">#ffdadce0</color>
     <color name="homepage_card_background">#F1F3F4</color>
     <color name="search_bar_background">@color/homepage_card_background</color>
+    <color name="launcher_settings_bg_start">#FFF6F9FF</color>
+    <color name="launcher_settings_bg_end">#FFD9E4FF</color>
 </resources>

@@ -29,5 +29,7 @@
     <color name="face_intro_outline">?android:attr/colorAccent</color>
     <color name="homepage_card_background">#2A2C31</color>
     <color name="search_bar_background">@color/homepage_card_background</color>
+    <color name="launcher_settings_bg_start">#FF2A2F3D</color>
+    <color name="launcher_settings_bg_end">#FF171A22</color>
 </resources>
 
