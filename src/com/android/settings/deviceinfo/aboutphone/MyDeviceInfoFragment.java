@@ -16,6 +16,8 @@
 
 package com.android.settings.deviceinfo.aboutphone;
 
+import androidx.preference.Preference;
+import com.android.settings.deviceinfo.firmwareversion.FirmwareVersionDetailPreferenceController;
 import com.android.settings.deviceinfo.firmwareversion.TotalStoragePreferenceController;
 import com.android.settings.deviceinfo.firmwareversion.TotalRamPreferenceController;
 import com.android.settingslib.DeviceInfoUtils;
@@ -139,6 +141,14 @@ public class MyDeviceInfoFragment extends DashboardFragment
         setText(header, R.id.about_rom_version,
                 "crDroid " + SystemProperties.get("ro.modversion"));
         setText(header, R.id.about_android, Build.VERSION.RELEASE);
+
+        // Tapping the version three times quickly opens the Android easter egg.
+        final FirmwareVersionDetailPreferenceController easterEgg =
+                new FirmwareVersionDetailPreferenceController(context, "about_android");
+        final Preference trigger = new Preference(context);
+        trigger.setKey(easterEgg.getPreferenceKey());
+        ((View) header.findViewById(R.id.about_android).getParent())
+                .setOnClickListener(v -> easterEgg.handlePreferenceTreeClick(trigger));
         setText(details, R.id.about_patch, DeviceInfoUtils.getSecurityPatch());
 
         setText(details, R.id.about_build_date, SystemProperties.get("ro.build.date"));
